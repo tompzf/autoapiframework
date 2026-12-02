@@ -272,6 +272,13 @@
 
 
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../function_designer/tool_selection.html">
+    Tool Selection: Pydantic & Jinja2
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../function_designer/python_tooling.html">
     Python Tooling: Validation and Code Generation
   </a>
@@ -281,6 +288,13 @@
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../function_designer/afs_validation.html">
     AFS Validation
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../function_designer/code_generator_explanation_slides.html">
+    Code Generator Explanation slides
   </a>
 </li>
 
@@ -508,6 +522,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../function_designer/tool_selection.html">
+    Tool Selection: Pydantic & Jinja2
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../function_designer/python_tooling.html">
     Python Tooling: Validation and Code Generation
   </a>
@@ -517,6 +538,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../function_designer/afs_validation.html">
     AFS Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../function_designer/code_generator_explanation_slides.html">
+    Code Generator Explanation slides
   </a>
 </li>
 
@@ -633,7 +661,7 @@
                   
   <section id="v-model-diagram">
 <h1>V-Model diagram<a class="headerlink" href="#v-model-diagram" title="Link to this heading">#</a></h1>
-<p>a simplified V-Model representation of the Eclipse Automotive API Framework workflow could look like this:</p>
+<p>A simplified V-Model representation of the Eclipse Automotive API Framework workflow could look like this:</p>
 <blockquote>
 <div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   SAFETY REQUIREMENTS
            |
@@ -706,14 +734,14 @@
 <blockquote>
 <div><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LEFT SIDE (Specification)        RIGHT SIDE (Verification)
 
-Safety Requirements  -----------------&gt; Requirement Verification
+Safety Requirements   -----------------&gt; Requirement Verification
        |
        v
 AFS Metamodel         -----------------&gt; Metamodel Review
        |
        v
 AFS File (*.afs)      -----------------&gt; AFS Validation Results
-                                         (Pydantic)
+       |                                 (Pydantic)
        |
        v
 Generation Rules
@@ -721,8 +749,8 @@ Generation Rules
        |
        v
 Generated API Code    -----------------&gt; API Verification /
-                                         Static Analysis /
-                                         Unit Tests
+       |                                 Static Analysis /
+       |                                 Unit Tests
        |
        v
 Vehicle Function      -----------------&gt; Integration Tests

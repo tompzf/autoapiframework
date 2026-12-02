@@ -273,6 +273,13 @@
 
 
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../function_designer/tool_selection.html">
+    Tool Selection: Pydantic & Jinja2
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../function_designer/python_tooling.html">
     Python Tooling: Validation and Code Generation
   </a>
@@ -282,6 +289,13 @@
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../function_designer/afs_validation.html">
     AFS Validation
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../function_designer/code_generator_explanation_slides.html">
+    Code Generator Explanation slides
   </a>
 </li>
 
@@ -509,6 +523,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../function_designer/tool_selection.html">
+    Tool Selection: Pydantic & Jinja2
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../function_designer/python_tooling.html">
     Python Tooling: Validation and Code Generation
   </a>
@@ -518,6 +539,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../function_designer/afs_validation.html">
     AFS Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../function_designer/code_generator_explanation_slides.html">
+    Code Generator Explanation slides
   </a>
 </li>
 
@@ -634,23 +662,17 @@
                   
   <section id="necessary-activities">
 <h1>Necessary Activities<a class="headerlink" href="#necessary-activities" title="Link to this heading">#</a></h1>
-<ol class="arabic simple">
-<li><p>Creation of the AFS file</p></li>
-</ol>
+<p><strong>1. Creation of the AFS file</strong></p>
 <p>Definition of the AFS metamodel and its semantics.
 Authoring and maintenance of AFS specifications.
 Change management, versioning, and traceability.
 Verification that the AFS file correctly represents the safety requirements.</p>
-<ol class="arabic simple" start="2">
-<li><p>Validation of the AFS file</p></li>
-</ol>
+<p><strong>2. Validation of the AFS file</strong></p>
 <p>Syntactic validation against the metamodel.
 Semantic validation (constraints, consistency rules, naming rules, type compatibility, etc.).
 Verification evidence and reporting.
 Definition of acceptance criteria.</p>
-<ol class="arabic simple" start="3">
-<li><p>API code generation</p></li>
-</ol>
+<p><strong>3. API code generation</strong></p>
 <p>Specification of the code generator behavior.
 Verification that generated code corresponds to the AFS specification.
 Regression testing of the generator.
@@ -658,26 +680,32 @@ Configuration management of templates and generator versions.
 Reproducible generation process.</p>
 <section id="tool-considerations">
 <h2>Tool considerations<a class="headerlink" href="#tool-considerations" title="Link to this heading">#</a></h2>
-<p><strong>AFS Editor (C++ application)</strong></p>
+<p><strong>Function Designer (C++ application)</strong></p>
 <p>Used for:</p>
-<p>Reading/writing AFS files.
-Syntax checks.
-Model editing.</p>
+<ul class="simple">
+<li><p>Reading/writing AFS files.</p></li>
+<li><p>Syntax checks.</p></li>
+<li><p>Model editing.</p></li>
+</ul>
 <p>Certification aspects:</p>
 <p>If the tool output is not independently verified, it may require Tool Qualification according to ISO 26262 Part 8.
-If an independent verification step exists, qualification effort may be reduced.
-Requirements, tests, version control, and defect tracking for the tool itself are needed.</p>
+If an independent verification step exists, qualification effort may be reduced. <strong>Pydantic</strong> is meant for an independent verification step.
+Otherwise, requirements, tests, version control, and defect tracking for the tool itself are needed.</p>
 <p><strong>Pydantic</strong></p>
 <p>Used for:</p>
-<p>Model validation.
-Constraint checking.</p>
+<ul class="simple">
+<li><p>Model validation.</p></li>
+<li><p>Constraint checking.</p></li>
+</ul>
 <p>Certification aspects:</p>
 <p>Normally treated as a supporting software library.
 Evidence is needed showing that validation rules are correctly implemented and tested.
 Qualification of Pydantic itself is usually not the goal; instead, confidence is achieved through verification of the implemented validation logic.</p>
 <p><strong>Jinja2</strong></p>
 <p>Used for:</p>
-<p>Source code generation.</p>
+<ul class="simple">
+<li><p>Source code generation.</p></li>
+</ul>
 <p>Certification aspects:</p>
 <p>The generated code must be verified.
 The templates become safety-relevant artifacts.
@@ -701,7 +729,10 @@ Tool confidence analysis is performed according to ISO 26262 Part 8.</p>
 <section id="practical-conclusion">
 <h2>Practical conclusion<a class="headerlink" href="#practical-conclusion" title="Link to this heading">#</a></h2>
 <p>The strongest certification argument is usually:</p>
-<p>The AFS editor, Pydantic, and Jinja2 are not safety products themselves. They are development tools used within a qualified workflow. Confidence in the workflow is achieved through tool qualification analysis, comprehensive verification of the AFS validation rules, regression testing of the code generator, and verification of the generated API code.</p>
+<p>The Function Designer used as an AFS editor, Pydantic, and Jinja2 are not safety products themselves.
+They are development tools used within a qualified workflow.
+Confidence in the workflow is achieved through tool qualification analysis, comprehensive verification of the AFS validation rules,
+regression testing of the code generator, and verification of the generated API code.</p>
 <p>This approach is generally easier to justify than attempting to certify the individual tools or libraries themselves.</p>
 </section>
 </section>

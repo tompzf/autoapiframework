@@ -20,21 +20,21 @@
 Necessary Activities
 ====================
 
-1. Creation of the AFS file
+**1. Creation of the AFS file**
 
 Definition of the AFS metamodel and its semantics.
 Authoring and maintenance of AFS specifications.
 Change management, versioning, and traceability.
 Verification that the AFS file correctly represents the safety requirements.
 
-2. Validation of the AFS file
+**2. Validation of the AFS file**
 
 Syntactic validation against the metamodel.
 Semantic validation (constraints, consistency rules, naming rules, type compatibility, etc.).
 Verification evidence and reporting.
 Definition of acceptance criteria.
 
-3. API code generation
+**3. API code generation**
 
 Specification of the code generator behavior.
 Verification that generated code corresponds to the AFS specification.
@@ -45,26 +45,26 @@ Reproducible generation process.
 Tool considerations
 ###################
 
-**AFS Editor (C++ application)**
+**Function Designer (C++ application)**
 
 Used for:
 
-Reading/writing AFS files.
-Syntax checks.
-Model editing.
+- Reading/writing AFS files.
+- Syntax checks.
+- Model editing.
 
 Certification aspects:
 
 If the tool output is not independently verified, it may require Tool Qualification according to ISO 26262 Part 8.
-If an independent verification step exists, qualification effort may be reduced.
-Requirements, tests, version control, and defect tracking for the tool itself are needed.
+If an independent verification step exists, qualification effort may be reduced. **Pydantic** is meant for an independent verification step.
+Otherwise, requirements, tests, version control, and defect tracking for the tool itself are needed.
 
 **Pydantic**
 
 Used for:
 
-Model validation.
-Constraint checking.
+- Model validation.
+- Constraint checking.
 
 Certification aspects:
 
@@ -76,7 +76,7 @@ Qualification of Pydantic itself is usually not the goal; instead, confidence is
 
 Used for:
 
-Source code generation.
+- Source code generation.
 
 Certification aspects:
 
@@ -106,6 +106,9 @@ Practical conclusion
 
 The strongest certification argument is usually:
 
-The AFS editor, Pydantic, and Jinja2 are not safety products themselves. They are development tools used within a qualified workflow. Confidence in the workflow is achieved through tool qualification analysis, comprehensive verification of the AFS validation rules, regression testing of the code generator, and verification of the generated API code.
+The Function Designer used as an AFS editor, Pydantic, and Jinja2 are not safety products themselves.
+They are development tools used within a qualified workflow.
+Confidence in the workflow is achieved through tool qualification analysis, comprehensive verification of the AFS validation rules,
+regression testing of the code generator, and verification of the generated API code.
 
 This approach is generally easier to justify than attempting to certify the individual tools or libraries themselves.

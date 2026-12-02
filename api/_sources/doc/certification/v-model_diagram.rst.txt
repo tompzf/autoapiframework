@@ -19,7 +19,7 @@
 V-Model diagram
 ===============
 
-a simplified V-Model representation of the Eclipse Automotive API Framework workflow could look like this:
+A simplified V-Model representation of the Eclipse Automotive API Framework workflow could look like this:
 
  .. code-block:: text
 
@@ -96,14 +96,14 @@ Or in a more ISO 26262-oriented V-model:
 
         LEFT SIDE (Specification)        RIGHT SIDE (Verification)
 
-        Safety Requirements  -----------------> Requirement Verification
+        Safety Requirements   -----------------> Requirement Verification
                |
                v
         AFS Metamodel         -----------------> Metamodel Review
                |
                v
         AFS File (*.afs)      -----------------> AFS Validation Results
-                                                 (Pydantic)
+               |                                 (Pydantic)
                |
                v
         Generation Rules
@@ -111,8 +111,8 @@ Or in a more ISO 26262-oriented V-model:
                |
                v
         Generated API Code    -----------------> API Verification /
-                                                 Static Analysis /
-                                                 Unit Tests
+               |                                 Static Analysis /
+               |                                 Unit Tests
                |
                v
         Vehicle Function      -----------------> Integration Tests
