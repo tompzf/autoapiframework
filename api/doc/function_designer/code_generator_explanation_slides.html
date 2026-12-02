@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Code Generator Explanation slides &#8212; Eclipse Automotive API Framework  documentation</title>
+    <title>Code Generation Explained Slides &#8212; Eclipse Automotive API Framework  documentation</title>
   
   
   
@@ -273,6 +273,13 @@
 
 
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="code_generation_intro.html">
+    Code Generation: Introduction
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tool_selection.html">
     Tool Selection: Pydantic & Jinja2
   </a>
@@ -295,7 +302,7 @@
 
 <li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="#">
-    Code Generator Explanation slides
+    Code Generation Explained Slides
   </a>
 </li>
 
@@ -523,6 +530,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="code_generation_intro.html">
+    Code Generation: Introduction
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="tool_selection.html">
     Tool Selection: Pydantic & Jinja2
   </a>
@@ -545,7 +559,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
-    Code Generator Explanation slides
+    Code Generation Explained Slides
   </a>
 </li>
 
@@ -643,7 +657,7 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Code Generator Explanation slides</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Code Generation Explained Slides</span></li>
   </ul>
 </nav>
 </div>
@@ -660,8 +674,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="code-generator-explanation-slides">
-<h1>Code Generator Explanation slides<a class="headerlink" href="#code-generator-explanation-slides" title="Link to this heading">#</a></h1>
+  <section id="code-generation-explained-slides">
+<h1>Code Generation Explained Slides<a class="headerlink" href="#code-generation-explained-slides" title="Link to this heading">#</a></h1>
 <p>This page explains, in plain words, the presentation <em>Function API &amp; Code
 Generation</em>. It answers one question: <strong>how do we get from one</strong> <code class="docutils literal notranslate"><span class="pre">.afs</span></code> <strong>file to
 code that can be compiled and run?</strong></p>
@@ -708,12 +722,12 @@ function and the middleware.</p>
 <a class="reference internal image-reference" href="../../_images/code_generation_layers.svg"><img alt="Autoapiframework API and code creation" src="../../_images/code_generation_layers.svg" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 1 </span><span class="caption-text">The three generated layers (Function Adapter, Function API, Middleware Abstraction
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">The three generated layers (Function Adapter, Function API, Middleware Abstraction
 Layer) sit between the vehicle function and the middleware. Each layer is created by
 its own code generator. The arrows show that data flows in both directions.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>The next figure shows the modules of the framework. The <cite>afs</cite> file is the single
+<p>The next figure shows the modules of the framework. The <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file is the single
 source for all three generators. Code Generator 1 creates the Function API, Code
 Generator 2 the Function Adapter and Code Generator 3 the Middleware Abstraction. The
 red dashed line separates the middleware independent part (above) from the middleware
@@ -722,7 +736,7 @@ dependent part (below).</p>
 <a class="reference internal image-reference" href="../../_images/code_generation_modules.svg"><img alt="Autoapiframework modules" src="../../_images/code_generation_modules.svg" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Green and red boxes are part of the Autoapiframework.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Green and red boxes are part of the Autoapiframework.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -769,7 +783,7 @@ the result (see <a class="reference internal" href="tool_selection.html"><span c
 <a class="reference internal image-reference" href="../../_images/code_generation_step1.svg"><img alt="Code creation, step 1" src="../../_images/code_generation_step1.svg" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Step 1: every generator renders its Jinja2 template with the data of the <code class="docutils literal notranslate"><span class="pre">afs</span></code> file.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Step 1: every generator renders its Jinja2 template with the data of the <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -786,10 +800,10 @@ correct from the start, and only the missing logic is empty.</p></li>
 <a class="reference internal image-reference" href="../../_images/code_generation_step2.svg"><img alt="Code creation, step 2" src="../../_images/code_generation_step2.svg" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Step 2: the placeholders are replaced with the final code.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Step 2: the placeholders are replaced with the final code.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Code Generator 2 and 3 read the afs file again and replace the placeholders with the
+<p>Code Generator 2 and 3 read the <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file again and replace the placeholders with the
 final code. The result is the complete Function Adapter and the complete Middleware
 Abstraction Layer.</p>
 <p>In short:</p>
@@ -806,15 +820,15 @@ Abstraction Layer.</p></li>
 programming language. For every function there is one folder named after the function
 (<code class="docutils literal notranslate"><span class="pre">speed_hazard_detection</span></code> in the example), with one sub-folder per layer.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>generated/
-+-- cxx/                                    (the same layout exists for c/ and rust/)
++-- cpp/                                    (the same layout exists for c/ and rust/)
     +-- common/
     |   +-- autoapiframework_enums.h        shared by all functions (Global)
     +-- speed_hazard_detection/
         +-- api/                            Function API
         |   +-- speed_hazard_detection_api.h
         +-- adapter/                        Function Adapter
-        |   +-- speed_hazard_detection.h
-        |   +-- speed_hazard_detection.cpp
+        |   +-- speed_hazard_detection_fad.h
+        |   +-- speed_hazard_detection_fad.cpp
         +-- middleware/                     Middleware Abstraction Layer
             +-- speed_hazard_detection_mw.h
             +-- speed_hazard_detection_mw.cpp
@@ -855,11 +869,12 @@ programming language. For every function there is one folder named after the fun
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The slides show the folder names <code class="docutils literal notranslate"><span class="pre">function_api</span></code>, <code class="docutils literal notranslate"><span class="pre">function_adapter</span></code> and
-<code class="docutils literal notranslate"><span class="pre">middleware</span></code>, and the adapter files without a suffix. Code
-Generator 1 uses the folder <code class="docutils literal notranslate"><span class="pre">api</span></code> and the file suffixes <code class="docutils literal notranslate"><span class="pre">_api</span></code>, <code class="docutils literal notranslate"><span class="pre">_fad</span></code> and
-<code class="docutils literal notranslate"><span class="pre">_mw</span></code> (see <a class="reference internal" href="code_generator_1.html"><span class="doc">Code Generator 1: Function API</span></a>). The final names are still to be fixed. The slides also show the same structure for
-<code class="docutils literal notranslate"><span class="pre">c</span></code> and <code class="docutils literal notranslate"><span class="pre">rust</span></code>. The language is chosen with <code class="docutils literal notranslate"><span class="pre">--language</span></code>.</p>
+<p>The slides use older names: the folders <code class="docutils literal notranslate"><span class="pre">cxx</span></code>, <code class="docutils literal notranslate"><span class="pre">function_api</span></code> and
+<code class="docutils literal notranslate"><span class="pre">function_adapter</span></code>, and adapter files without a suffix. The layout above is the
+one agreed by the team and used by Code Generator 1: language folders <code class="docutils literal notranslate"><span class="pre">cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">c</span></code> and <code class="docutils literal notranslate"><span class="pre">rust</span></code>, the sub-folders <code class="docutils literal notranslate"><span class="pre">api</span></code>, <code class="docutils literal notranslate"><span class="pre">adapter</span></code> and <code class="docutils literal notranslate"><span class="pre">middleware</span></code>, and the
+file suffixes <code class="docutils literal notranslate"><span class="pre">_api</span></code>, <code class="docutils literal notranslate"><span class="pre">_fad</span></code> and <code class="docutils literal notranslate"><span class="pre">_mw</span></code> (see <a class="reference internal" href="code_generator_1.html"><span class="doc">Code Generator 1: Function API</span></a>). The
+language is chosen with <code class="docutils literal notranslate"><span class="pre">--language</span></code>.</p>
 </div>
 </section>
 <section id="demonstrator-slide-8">
@@ -870,11 +885,11 @@ middleware, <strong>VAPI</strong>.</p>
 <a class="reference internal image-reference" href="../../_images/code_generation_demonstrator.svg"><img alt="Demonstrator with the VAPI middleware" src="../../_images/code_generation_demonstrator.svg" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 5 </span><span class="caption-text">The demonstrator connects a vehicle function to the VAPI middleware.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">The demonstrator connects a vehicle function to the VAPI middleware.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
-<li><p>The <strong>vspec catalogue</strong> (the signal catalogue) is used by the afs file and by the
+<li><p>The <strong>vspec catalogue</strong> (the signal catalogue) is used by the <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file and by the
 middleware. A separate code generator creates the VSS instances for VAPI from it.</p></li>
 <li><p>A <strong>dbc file</strong> (the description of the CAN signals) is the second input for the
 middleware generation.</p></li>
