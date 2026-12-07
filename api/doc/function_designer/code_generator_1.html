@@ -756,7 +756,8 @@ their place, but Code Generator 1 creates only the <code class="docutils literal
 <code class="docutils literal notranslate"><span class="pre">function_designer</span></code> project; the current directory if the project is not found.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--enums-dir</span> <span class="pre">&lt;dir&gt;</span></code></p></td>
-<td><p>Folder for the shared enums file. Default: <code class="docutils literal notranslate"><span class="pre">&lt;output-dir&gt;/&lt;language&gt;/common</span></code>.</p></td>
+<td><p>Folder for the shared enums file. Default: <code class="docutils literal notranslate"><span class="pre">&lt;output-dir&gt;/&lt;language&gt;/common</span></code>.
+Use one folder per language: the C and C++ enums files have the same name.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--skip-validation</span></code></p></td>
 <td><p>Do not run the full validation before generating.</p></td>
@@ -767,8 +768,9 @@ their place, but Code Generator 1 creates only the <code class="docutils literal
 </tbody>
 </table>
 </div>
-<p>In the GUI, the same generator runs with <strong>Create API</strong>. The output folder and the
-enums folder can be set in <em>Settings</em>.</p>
+<p>In the GUI, the same generator runs with <strong>Create API</strong>. The output folder is set in
+<em>Settings</em> (<em>Generated code folder</em>). The shared enums always go to
+<code class="docutils literal notranslate"><span class="pre">&lt;folder&gt;/&lt;language&gt;/common</span></code>.</p>
 <p>Exit codes: <code class="docutils literal notranslate"><span class="pre">0</span></code> code generated, <code class="docutils literal notranslate"><span class="pre">1</span></code> validation or generation failed, <code class="docutils literal notranslate"><span class="pre">2</span></code> usage
 error.</p>
 </section>
@@ -866,7 +868,9 @@ function in snake_case (<code class="docutils literal notranslate"><span class="
 <td><p><code class="docutils literal notranslate"><span class="pre">fn</span> <span class="pre">set_...(&amp;mut</span> <span class="pre">self,</span> <span class="pre">value:</span> <span class="pre">bool)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">runtimeCompanion.qualityCode</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">DataQuality</span> <span class="pre">Get_..._Qualifier()</span> <span class="pre">const</span></code> / <code class="docutils literal notranslate"><span class="pre">Set_..._Qualifier(...)</span></code></p></td>
+<td><p>The getter returns, and the setter takes, a struct with <code class="docutils literal notranslate"><span class="pre">value</span></code> and
+<code class="docutils literal notranslate"><span class="pre">quality</span></code> (<code class="docutils literal notranslate"><span class="pre">Vehicle_Speed_Data</span> <span class="pre">Get_Vehicle_Speed()</span> <span class="pre">const</span></code>), so value and
+quality are always read or written together, in one call</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">..._Get_..._Qualifier(ctx)</span></code> / <code class="docutils literal notranslate"><span class="pre">..._Set_..._Qualifier(ctx,</span> <span class="pre">value)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_..._qualifier</span></code> / <code class="docutils literal notranslate"><span class="pre">set_..._qualifier</span></code></p></td>
 </tr>
@@ -962,6 +966,13 @@ declarations.</p></li>
 <span class="k">class</span><span class="w"> </span><span class="nc">SpeedHazardDetection</span>
 <span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// Signal data: value and quality in one struct, read or written in one call</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Vehicle_Speed_Data</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">value</span><span class="p">{</span><span class="mf">0.0F</span><span class="p">};</span><span class="w">   </span><span class="c1">// km/h [0.0 .. 300.0]</span>
+<span class="w">        </span><span class="n">DataQuality</span><span class="w"> </span><span class="n">quality</span><span class="p">{</span><span class="n">DataQuality</span><span class="o">::</span><span class="n">uninitialized</span><span class="p">};</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="p">...</span>
 <span class="w">    </span><span class="c1">// Parameters (tunable: false)</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">float</span><span class="w">         </span><span class="n">kVehicle_Chassis_SpeedHazardForward</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0F</span><span class="p">;</span><span class="w">   </span><span class="c1">// percent [0.0 .. 100.0]</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">kVehicle_Chassis_HazardRequestDurationMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000U</span><span class="p">;</span><span class="w">   </span><span class="c1">// ms [0 .. 600000]</span>
@@ -974,12 +985,10 @@ declarations.</p></li>
 <span class="w">    </span><span class="n">FunctionResult</span><span class="w"> </span><span class="nf">Terminate</span><span class="p">();</span><span class="w">  </span><span class="c1">// runType: terminate, ASIL QM</span>
 
 <span class="w">    </span><span class="c1">// Inputs</span>
-<span class="w">    </span><span class="kt">float</span><span class="w">       </span><span class="nf">Get_Vehicle_Speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">    </span><span class="c1">// km/h [0.0 .. 300.0]</span>
-<span class="w">    </span><span class="n">DataQuality</span><span class="w"> </span><span class="nf">Get_Vehicle_Speed_Qualifier</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Vehicle_Speed_Data</span><span class="w"> </span><span class="nf">Get_Vehicle_Speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">    </span><span class="c1">// km/h [0.0 .. 300.0]</span>
 <span class="w">    </span><span class="p">...</span>
 <span class="w">    </span><span class="c1">// Outputs</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">Set_Vehicle_Body_Lights_Hazard_Request</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Set_Vehicle_Body_Lights_Hazard_Request_Qualifier</span><span class="p">(</span><span class="n">DataQuality</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">Set_Vehicle_Body_Lights_Hazard_Request</span><span class="p">(</span><span class="n">Vehicle_Body_Lights_Hazard_Request_Data</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 <span class="w">    </span><span class="p">...</span>
 <span class="p">};</span>
 
