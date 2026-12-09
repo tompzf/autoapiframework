@@ -38,11 +38,11 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=7ce7bdb0" />
   
@@ -777,6 +777,13 @@ meta model. You must restart the application for the change to take effect.</p><
 <p>The editor keeps the parsed YAML tree in memory. When the file is written, key
 order, block-style layout, folded descriptions, and quoting are preserved as
 far as supported by the YAML writer.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Unsaved changes are highlighted in light yellow: the table rows that are new or changed since
+the file was last read or saved, and the name, version and description fields. A value
+changed back to its saved value is no longer highlighted. Before <em>Create API</em>, the
+dialog for unsaved changes also shows how many entries were changed, added or removed.</p>
+</div>
 </section>
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
@@ -861,7 +868,7 @@ COVESA tools are installed correctly. This information can help with
 troubleshooting and verifying that all required dependencies are available.</p>
 <p>The <strong>Quick Tips</strong> section provides concise guidance on using the Function Designer
 effectively: disabling the syntax check before saving, using <code class="docutils literal notranslate"><span class="pre">null</span></code> for mandatory
-properties, editing the supervision node of a scheduling item, and opening <code class="docutils literal notranslate"><span class="pre">.afs</span></code> files
+properties, not using the character <code class="docutils literal notranslate"><span class="pre">-</span></code> in the function name (use CamelCase), editing the supervision node of a scheduling item, and opening <code class="docutils literal notranslate"><span class="pre">.afs</span></code> files
 with drag and drop.</p>
 <figure class="align-default">
 <img alt="quick tips" src="../../_images/quick_tips.png" />

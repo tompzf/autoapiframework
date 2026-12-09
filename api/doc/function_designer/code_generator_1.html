@@ -38,11 +38,11 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=7ce7bdb0" />
   
@@ -723,14 +723,17 @@ implements the getters and setters. The middleware calls <code class="docutils l
 of the Automotive API Framework. The concept works without them: the Function Adapter
 and the Middleware Abstraction Layer are written by hand, and Code Generator 2 and 3
 support this work where a middleware provides them (see
-<a class="reference internal" href="code_generator_explanation_slides.html"><span class="doc">Code Generation Explained Slides</span></a>). The folder layout below already reserves
-their place, but Code Generator 1 creates only the <code class="docutils literal notranslate"><span class="pre">api</span></code> part.</p>
+<a class="reference internal" href="code_generator_explanation_slides.html"><span class="doc">Code Generation Explained Slides</span></a>). For C++, Code Generator 1 can also create
+the skeletons of the Function Adapter and the Middleware Abstraction Layer (step 1,
+option <code class="docutils literal notranslate"><span class="pre">--parts</span></code>): every function they must contain, with placeholders for the content.
+The content itself (step 2) is written by hand or by Code Generators 2 and 3.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
 <div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">AutoAPIFunctionDesigner_CodeGen_1</span> <span class="n">speed_hazard_detection</span><span class="p">.</span><span class="n">afs</span>
 <span class="n">AutoAPIFunctionDesigner_CodeGen_1</span> <span class="n">speed_hazard_detection</span><span class="p">.</span><span class="n">afs</span> <span class="p">-</span><span class="n">-language</span> <span class="n">rust</span> <span class="p">-</span><span class="n">-output-dir</span> <span class="n">out</span>
 <span class="n">AutoAPIFunctionDesigner_CodeGen_1</span> <span class="n">f</span><span class="p">.</span><span class="n">afs</span> <span class="p">-</span><span class="n">-output-dir</span> <span class="n">out</span> <span class="p">-</span><span class="n">-enums-dir</span> <span class="n">shared</span><span class="p">/</span><span class="n">include</span>
+<span class="n">AutoAPIFunctionDesigner_CodeGen_1</span> <span class="n">f</span><span class="p">.</span><span class="n">afs</span> <span class="p">-</span><span class="n">-parts</span> <span class="n">api</span><span class="p">,</span><span class="n">adapter</span><span class="p">,</span><span class="n">middleware</span>
 
 <span class="c"># without the executable</span>
 <span class="n">python</span> <span class="n">generate_adapter</span><span class="p">.</span><span class="n">py</span> <span class="p">..\</span><span class="n">examples</span><span class="p">\</span><span class="n">speed_hazard_detection</span><span class="p">.</span><span class="n">afs</span> <span class="p">-</span><span class="n">-language</span> <span class="nb">cpp</span>
@@ -759,18 +762,26 @@ their place, but Code Generator 1 creates only the <code class="docutils literal
 <td><p>Folder for the shared enums file. Default: <code class="docutils literal notranslate"><span class="pre">&lt;output-dir&gt;/&lt;language&gt;/common</span></code>.
 Use one folder per language: the C and C++ enums files have the same name.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--skip-validation</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--parts</span> <span class="pre">&lt;list&gt;</span></code></p></td>
+<td><p>Comma-separated parts to generate: <code class="docutils literal notranslate"><span class="pre">api</span></code> (Function API), <code class="docutils literal notranslate"><span class="pre">adapter</span></code> (Function
+Adapter skeleton), <code class="docutils literal notranslate"><span class="pre">middleware</span></code> (Middleware Abstraction Layer skeleton).
+<code class="docutils literal notranslate"><span class="pre">adapter</span></code> and <code class="docutils literal notranslate"><span class="pre">middleware</span></code> are available for <code class="docutils literal notranslate"><span class="pre">cpp</span></code> only. Default: <code class="docutils literal notranslate"><span class="pre">api</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--skip-validation</span></code></p></td>
 <td><p>Do not run the full validation before generating.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">--version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">--version</span></code></p></td>
 <td><p>Show help or version.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>In the GUI, the same generator runs with <strong>Create API</strong>. The output folder is set in
-<em>Settings</em> (<em>Generated code folder</em>). The shared enums always go to
-<code class="docutils literal notranslate"><span class="pre">&lt;folder&gt;/&lt;language&gt;/common</span></code>.</p>
+<p>In the GUI, the same generator runs with <strong>Create API</strong>. For C++ it generates all three
+parts (<code class="docutils literal notranslate"><span class="pre">--parts</span> <span class="pre">api,adapter,middleware</span></code>), for C and Rust the Function API. The output
+folder is set in <em>Settings</em> (<em>Generated code folder</em>). The shared enums always go to
+<code class="docutils literal notranslate"><span class="pre">&lt;folder&gt;/&lt;language&gt;/common</span></code>. The code is generated from the <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file on disk:
+if the specification has unsaved changes, <em>Create API</em> asks you to save it first
+(<em>Save and Create API</em> or <em>Cancel</em>). Nothing is generated from an unsaved specification.</p>
 <p>Exit codes: <code class="docutils literal notranslate"><span class="pre">0</span></code> code generated, <code class="docutils literal notranslate"><span class="pre">1</span></code> validation or generation failed, <code class="docutils literal notranslate"><span class="pre">2</span></code> usage
 error.</p>
 </section>
@@ -785,6 +796,8 @@ with an error that names the parameters.</p></li>
 <li><p>The shared enums file is created if it is missing, and regenerated only when the
 meta model version in the <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file differs from the one in the existing file.</p></li>
 <li><p>The Function API template of the selected language is rendered and written.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">--parts</span></code>, the Function Adapter and the Middleware Abstraction Layer skeletons
+are rendered and written (C++ only).</p></li>
 </ol>
 </section>
 <section id="generated-folder-layout">
@@ -796,17 +809,24 @@ meta model version in the <code class="docutils literal notranslate"><span class
 |   +-- speed_hazard_detection/
 |       +-- api/
 |       |   +-- speed_hazard_detection_api.h    &lt;- Code Generator 1
-|       +-- adapter/                            &lt;- reserved: Code Generator 2 (_fad.h/.cpp)
-|       +-- middleware/                         &lt;- reserved: Code Generator 3 (_mw.h/.cpp)
-+-- c/      same layout: speed_hazard_detection_api.h,  common/autoapiframework_enums.h
-+-- rust/   same layout: speed_hazard_detection_api.rs, common/autoapiframework_enums.rs
+|       +-- adapter/
+|       |   +-- speed_hazard_detection_fad.h    &lt;- skeleton (--parts adapter)
+|       |   +-- speed_hazard_detection_fad.cpp  &lt;- skeleton (--parts adapter)
+|       +-- middleware/
+|           +-- speed_hazard_detection_mw.cpp   &lt;- skeleton (--parts middleware)
++-- c/      common/autoapiframework_enums.h,  speed_hazard_detection/api/speed_hazard_detection_api.h
++-- rust/   common/autoapiframework_enums.rs, speed_hazard_detection/api/speed_hazard_detection_api.rs
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>One <code class="docutils literal notranslate"><span class="pre">.afs</span></code> file describes one function and gets one folder, named after the
 function in snake_case (<code class="docutils literal notranslate"><span class="pre">SpeedHazardDetection</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">speed_hazard_detection</span></code>).</p></li>
 <li><p>Several functions generated into the same output folder share one <code class="docutils literal notranslate"><span class="pre">common/</span></code>.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">adapter/</span></code> and <code class="docutils literal notranslate"><span class="pre">middleware/</span></code> folders are <strong>not</strong> created by Code Generator 1.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">adapter/</span></code> and <code class="docutils literal notranslate"><span class="pre">middleware/</span></code> folders are created only with <code class="docutils literal notranslate"><span class="pre">--parts</span></code>
+(C++ only). They contain skeletons: the structure is complete and compiles, the
+content is marked with <code class="docutils literal notranslate"><span class="pre">TODO</span></code> comments. Their content is not part of the framework:
+it is written by hand, or by Code Generators 2 and 3, which can start from these
+skeletons or generate their own code that fits the Function API.</p></li>
 <li><p>The api file includes the enums file with a relative path
 (<code class="docutils literal notranslate"><span class="pre">../../common/autoapiframework_enums.h</span></code>), so no extra include directory is needed.</p></li>
 </ul>
@@ -826,14 +846,78 @@ function in snake_case (<code class="docutils literal notranslate"><span class="
 <td><p>Function API (interface contract) - Code Generator 1</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_fad</span></code></p></td>
-<td><p>Function Adapter (<code class="docutils literal notranslate"><span class="pre">Init</span></code> / <code class="docutils literal notranslate"><span class="pre">Step</span></code> / <code class="docutils literal notranslate"><span class="pre">Terminate</span></code>) - Code Generator 2</p></td>
+<td><p>Function Adapter (<code class="docutils literal notranslate"><span class="pre">Init</span></code> / <code class="docutils literal notranslate"><span class="pre">Step</span></code> / <code class="docutils literal notranslate"><span class="pre">Terminate</span></code>) - skeleton by Code
+Generator 1, content by hand or Code Generator 2</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_mw</span></code></p></td>
-<td><p>Middleware Abstraction Layer (getters and setters) - Code Generator 3</p></td>
+<td><p>Middleware Abstraction Layer (getters and setters) - skeleton by Code
+Generator 1, content by hand or Code Generator 3</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="shared-enums">
+<h2>Shared enums<a class="headerlink" href="#shared-enums" title="Link to this heading">#</a></h2>
+<p>The shared enums file contains only the enums of the meta model whose values exist at
+<strong>runtime</strong>, that is, values that the generated code returns, stores or passes on:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id3">
+<caption><span class="caption-number">Table 28 </span><span class="caption-text">Enums in the shared file</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Enum</p></th>
+<th class="head"><p>Used in the generated code as</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FunctionResult</span></code></p></td>
+<td><p>Return type of <code class="docutils literal notranslate"><span class="pre">Init</span></code> / <code class="docutils literal notranslate"><span class="pre">Step</span></code> / <code class="docutils literal notranslate"><span class="pre">Terminate</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DataQuality</span></code></p></td>
+<td><p>Quality of a signal (<code class="docutils literal notranslate"><span class="pre">quality</span></code> field of the value + quality struct).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ErrorSeverity</span></code></p></td>
+<td><p>Type of the <code class="docutils literal notranslate"><span class="pre">k&lt;Error&gt;_Severity</span></code> constants of the error interfaces.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The other enums of the meta model (<code class="docutils literal notranslate"><span class="pre">ASIL</span></code>, <code class="docutils literal notranslate"><span class="pre">Direction</span></code>, <code class="docutils literal notranslate"><span class="pre">RunType</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SupervisionType</span></code>) are <strong>design-time</strong> information. Their values are fixed in the
+<code class="docutils literal notranslate"><span class="pre">.afs</span></code> file, and Code Generator 1 uses them to decide which code it writes, so no
+enum type is needed in the code:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id4">
+<caption><span class="caption-number">Table 29 </span><span class="caption-text">Design-time enums</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Enum</p></th>
+<th class="head"><p>Becomes in the generated code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Direction</span></code></p></td>
+<td><p>A getter (<code class="docutils literal notranslate"><span class="pre">input</span></code>) or a setter (<code class="docutils literal notranslate"><span class="pre">output</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RunType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Init</span></code> / <code class="docutils literal notranslate"><span class="pre">Step</span></code> / <code class="docutils literal notranslate"><span class="pre">Terminate</span></code>, and <code class="docutils literal notranslate"><span class="pre">kStepCycleTimeMs</span></code> for a cyclic runnable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SupervisionType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kStepMaxExecutionTimeMs</span></code> for deadline supervision.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ASIL</span></code></p></td>
+<td><p>A comment at the runnable.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If one of them is needed at runtime later (for example by the middleware), it can be
+added to the enums template.</p>
 </section>
 <section id="mapping-from-afs-to-the-function-api">
 <h2>Mapping from <code class="docutils literal notranslate"><span class="pre">.afs</span></code> to the Function API<a class="headerlink" href="#mapping-from-afs-to-the-function-api" title="Link to this heading">#</a></h2>
@@ -1009,9 +1093,10 @@ from the <code class="docutils literal notranslate"><span class="pre">.afs</span
 contain the parts for error interfaces.</p></li>
 <li><p>The cycle time constant has a fixed name (<code class="docutils literal notranslate"><span class="pre">kStepCycleTimeMs</span></code>). A function with
 more than one cyclic runnable would generate duplicate constants.</p></li>
-<li><p>The C++ API currently contains private member variables for the signal values.
-How the Function API and the Function Adapter are split exactly depends on the
-decisions for Code Generator 2.</p></li>
+<li><p>Array signals (for example <code class="docutils literal notranslate"><span class="pre">float[]</span></code>) are not supported yet: the generated C++
+code does not compile for them.</p></li>
+<li><p>The value + quality struct is generated for C++ only. In C and Rust, value and
+quality are still read and written with two separate calls.</p></li>
 </ul>
 </section>
 </section>
@@ -1067,6 +1152,7 @@ decisions for Code Generator 2.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processing-steps">Processing steps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-folder-layout">Generated folder layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-enums">Shared enums</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-from-afs-to-the-function-api">Mapping from <code class="docutils literal notranslate"><span class="pre">.afs</span></code> to the Function API</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-type-mapping">Data type mapping</a></li>
 </ul>
