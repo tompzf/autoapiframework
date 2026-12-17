@@ -796,7 +796,7 @@ namespace afd
         wxTextCtrl* vspecControl = new wxTextCtrl(&dialog, wxID_ANY, vspecDirectory);
         wxTextCtrl* apiOutputControl = new wxTextCtrl(&dialog, wxID_ANY, apiOutputDirectory);
         wxCheckBox* disableSyntaxCheckControl = new wxCheckBox(
-            &dialog, wxID_ANY, "Syntax check disabled before saving the file.");
+            &dialog, wxID_ANY, "Disable syntax check before saving the file");
         disableSyntaxCheckControl->SetValue(disableSyntaxCheckBeforeSaving);
         wxBoxSizer* languageSizer = new wxBoxSizer(wxHORIZONTAL);
         languageSizer->Add(new wxStaticText(&dialog, wxID_ANY, "Default API language:"),
@@ -1827,7 +1827,9 @@ namespace afd
             return;
         }
 
-        wxMessageBox("All checks passed (syntax check and validation).",
+        wxMessageBox("The syntax check and Pydantic model validation both passed.\n\n"
+                     "The function specification is well-formed and its content satisfies "
+                     "the schema rules.",
                      kApplicationName, wxOK | wxICON_INFORMATION, this);
     }
 

@@ -34,7 +34,7 @@ class wxMenu;
 namespace afd 
 {
     static constexpr const char* kApplicationName = "AutoAPI Function Designer";
-    static constexpr const char* kApplicationVersion = "Version 1.0";
+    static constexpr const char* kApplicationVersion = "Version 1.2";
 
     /// Main window of the AutoAPI Function Designer application.
     class MainFrame : public wxFrame 
