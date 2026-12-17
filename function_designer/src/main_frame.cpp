@@ -1805,12 +1805,20 @@ namespace afd
                 return static_cast<int>(rc);
             };
         }
+        else
+        {
+            runner = nullptr;
+        }
+
         std::string pythonError;
         const bool validationOk = validateFunction.PythonCheckIsOK(content, runner, pythonError);
 
         if (!validationOk)
         {
-            wxString message = "Validation FAILED:\n\n" + ToWx(pythonError);
+            wxString message =
+                "The syntax check passed, but the Pydantic model validation failed.\n\n"
+                "The function specification is well-formed, but its content does not satisfy "
+                "the schema rules. Please fix the following issue(s):\n\n" + ToWx(pythonError);
             if (!runner)
             {
                 message += "\n\n" + GetPythonUnavailableMessage();
